@@ -19,17 +19,17 @@
 --kanda:#f39700;--asakusa:#e60012;--nihonbashi:#0079c2;--shinjuku:#009944;--west:#8f6cc4}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
+body{word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1{font-weight:900;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h1{word-break:keep-all;font-weight:900;font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
 .lead{font-size:17px;color:var(--mut);max-width:62ch;margin:0}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
 .fig1{border-top:3px solid var(--ink);padding-top:8px}
 .fig1 b{display:block;font-size:30px;font-weight:900;line-height:1.1;white-space:nowrap}
 .fig1 span{font-size:13px;color:var(--mut)}
-.metro{position:relative;margin-top:28px;height:150px}
+.metro{position:relative;margin-top:28px;height:170px}
 .metro svg{position:absolute;inset:0;width:100%;height:100%}
 .st{cursor:pointer}
 .st:focus{outline:none}
@@ -115,7 +115,7 @@ const figs=document.getElementById("figs");
 const avg=(D.reduce((a,o)=>a+ +o.score,0)/D.length).toFixed(2);
 figs.innerHTML=[["50곳","엄선"],[avg,"타베로그 평균"],[D.filter(o=>o.hy).length+"곳","百名店 선정 이력"],[D.filter(o=>o.sweet).length+"곳","디저트·카페"]].map(f=>`<div class="fig1"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
 const metro=document.getElementById("metro");
-const drawMetro=()=>{const W=metro.clientWidth,H=metro.clientHeight,narrow=W<560,pad=narrow?40:70,y=narrow?60:56;
+const drawMetro=()=>{const W=metro.clientWidth,H=metro.clientHeight,narrow=W<1000,pad=narrow?Math.min(60,W*.09):90,y=narrow?60:56;
   const xs=AREAS.map((a,i)=>pad+i*(W-2*pad)/(AREAS.length-1));
   let s=`<svg viewBox="0 0 ${W} ${H}">`;
   for(let i=0;i<AREAS.length-1;i++)s+=`<line x1="${xs[i]}" y1="${y}" x2="${xs[i+1]}" y2="${y}" stroke="var(--${AREAS[i][0]})" stroke-width="10" stroke-linecap="round" opacity="${area==="all"||area===AREAS[i][0]||area===AREAS[i+1][0]?1:.3}"/>`;
